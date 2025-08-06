@@ -1,0 +1,192 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile - Lushlyrics{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'dashboard' %}">
+                <i class="fas fa-music"></i> Lushlyrics
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{% url 'profile' %}">
+                            <i class="fas fa-user"></i> Profile
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'dashboard' %}">
+                            <i class="fas fa-home"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'logout' %}">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container main-content">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                    <i class="fas fa-{% if message.tags == 'success' %}check-circle{% elif message.tags == 'error' %}exclamation-circle{% else %}info-circle{% endif %}"></i>
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Profile Header -->
+        <div class="welcome-section">
+            <h1><i class="fas fa-user-circle"></i> Your Profile</h1>
+            <p>Manage your account settings and preferences</p>
+        </div>
+
+        <!-- Profile Information -->
+        <div class="dashboard-card">
+            <h3 class="mb-4"><i class="fas fa-info-circle"></i> Account Information</h3>
+            <div class="user-info">
+                <div class="info-item">
+                    <span class="info-label">Full Name:</span>
+                    <span class="info-value">{{ full_name }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Email Address:</span>
+                    <span class="info-value">{{ email }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Username:</span>
+                    <span class="info-value">{{ user.username }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Member Since:</span>
+                    <span class="info-value">{{ date_joined }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Last Login:</span>
+                    <span class="info-value">{{ last_login }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Account Actions -->
+        <div class="dashboard-card">
+            <h3 class="mb-4"><i class="fas fa-cog"></i> Account Actions</h3>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <a href="{% url 'password_reset' %}" class="btn btn-secondary w-100">
+                        <i class="fas fa-key"></i> Change Password
+                    </a>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <a href="#" class="btn btn-secondary w-100">
+                        <i class="fas fa-bell"></i> Notification Settings
+                    </a>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <a href="#" class="btn btn-secondary w-100">
+                        <i class="fas fa-shield-alt"></i> Privacy Settings
+                    </a>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <a href="#" class="btn btn-secondary w-100">
+                        <i class="fas fa-download"></i> Download Data
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subscription Information -->
+        <div class="dashboard-card">
+            <h3 class="mb-4"><i class="fas fa-crown"></i> Subscription</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h4>Premium Plan</h4>
+                        <p>Unlimited access to all features</p>
+                        <span class="badge bg-success">Active</span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                        <h4>Next Billing</h4>
+                        <p>January 15, 2024</p>
+                        <span class="badge bg-info">Auto-renewal</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Account Statistics -->
+        <div class="dashboard-card">
+            <h3 class="mb-4"><i class="fas fa-chart-bar"></i> Your Statistics</h3>
+            <div class="row">
+                <div class="col-md-3 mb-3">
+                    <div class="text-center">
+                        <h4 class="text-primary">1,247</h4>
+                        <p>Songs Played</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="text-center">
+                        <h4 class="text-success">23</h4>
+                        <p>Playlists Created</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="text-center">
+                        <h4 class="text-warning">156</h4>
+                        <p>Hours Listened</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="text-center">
+                        <h4 class="text-info">89</h4>
+                        <p>Favorites</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Security Information -->
+        <div class="dashboard-card">
+            <h3 class="mb-4"><i class="fas fa-shield-alt"></i> Security</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle"></i>
+                        <strong>Two-Factor Authentication</strong><br>
+                        <small>Enabled for enhanced security</small>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i>
+                        <strong>Last Password Change</strong><br>
+                        <small>December 1, 2023</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 
