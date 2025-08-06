@@ -96,19 +96,19 @@ lushlyrics-auth-system/
 ## 📸 Screenshots
 
 ### Login Page
-![Login Page](png_1.png)
+![Login Page](public/png_1.png)
 *Secure login interface with modern design and password reset functionality*
 
 ### Registration Page
-![Registration Page](png_2.png)
+![Registration Page](public/png_2.png)
 *User-friendly registration form with comprehensive validation*
 
 ### User Dashboard
-![Dashboard](png_3.png)
+![Dashboard](public/png_3.png)
 *Personalized dashboard with account information and quick actions*
 
 ### Password Reset
-![Password Reset](png_4.png)
+![Password Reset](public/png_4.png)
 *Email-based password recovery system with step-by-step guidance*
 
 ## 🎨 Design Features
